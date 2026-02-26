@@ -1,105 +1,321 @@
-<h1>🚀 Разработка Системы Управления Банковскими Картами</h1>
+# Bank Cards Management System
 
-<h2>📁 Стартовая структура</h2>
-  <p>
-    Проектная структура с директориями и описательными файлами (<code>README Controller.md</code>, <code>README Service.md</code> и т.д.) уже подготовлена.<br />
-    Все реализации нужно добавлять <strong>в соответствующие директории</strong>.
-  </p>
-  <p>
-    После завершения разработки <strong>временные README-файлы нужно удалить</strong>, чтобы они не попадали в итоговую сборку.
-  </p>
-  
-<h2>📝 Описание задачи</h2>
-  <p>Разработать backend-приложение на Java (Spring Boot) для управления банковскими картами:</p>
-  <ul>
-    <li>Создание и управление картами</li>
-    <li>Просмотр карт</li>
-    <li>Переводы между своими картами</li>
-  </ul>
+A comprehensive Spring Boot REST API for managing bank cards with JWT authentication, AES-256 encryption, and role-based access control.
 
-<h2>💳 Атрибуты карты</h2>
-  <ul>
-    <li>Номер карты (зашифрован, отображается маской: <code>**** **** **** 1234</code>)</li>
-    <li>Владелец</li>
-    <li>Срок действия</li>
-    <li>Статус: Активна, Заблокирована, Истек срок</li>
-    <li>Баланс</li>
-  </ul>
+## Features
 
-<h2>🧾 Требования</h2>
+- JWT-based authentication and authorization
+- Role-based access control (ADMIN/USER)
+- AES-256 encryption for card numbers
+- Card masking for secure display
+- Money transfers between cards
+- Transaction history tracking
+- PostgreSQL database with Liquibase migrations
+- OpenAPI/Swagger documentation
+- Comprehensive error handling
 
-<h3>✅ Аутентификация и авторизация</h3>
-  <ul>
-    <li>Spring Security + JWT</li>
-    <li>Роли: <code>ADMIN</code> и <code>USER</code></li>
-  </ul>
+## Technology Stack
 
-<h3>✅ Возможности</h3>
-<strong>Администратор:</strong>
-  <ul>
-    <li>Создаёт, блокирует, активирует, удаляет карты</li>
-    <li>Управляет пользователями</li>
-    <li>Видит все карты</li>
-  </ul>
+- Java 17
+- Spring Boot 3.2.0
+- Spring Security with JWT
+- Spring Data JPA
+- PostgreSQL
+- Liquibase
+- Lombok
+- Docker & Docker Compose
+- JUnit 5
 
-<strong>Пользователь:</strong>
-  <ul>
-    <li>Просматривает свои карты (поиск + пагинация)</li>
-    <li>Запрашивает блокировку карты</li>
-    <li>Делает переводы между своими картами</li>
-    <li>Смотрит баланс</li>
-  </ul>
+## Prerequisites
 
-<h3>✅ API</h3>
-  <ul>
-    <li>CRUD для карт</li>
-    <li>Переводы между своими картами</li>
-    <li>Фильтрация и постраничная выдача</li>
-    <li>Валидация и сообщения об ошибках</li>
-  </ul>
+- Java 17 or higher
+- Docker and Docker Compose
+- Maven 3.6+
 
-<h3>✅ Безопасность</h3>
-  <ul>
-    <li>Шифрование данных</li>
-    <li>Ролевой доступ</li>
-    <li>Маскирование номеров карт</li>
-  </ul>
+## Quick Start
 
-<h3>✅ Работа с БД</h3>
-  <ul>
-    <li>PostgreSQL или MySQL</li>
-    <li>Миграции через Liquibase (<code>src/main/resources/db/migration</code>)</li>
-  </ul>
+### 1. Clone the repository
 
-<h3>✅ Документация</h3>
-  <ul>
-    <li>Swagger UI / OpenAPI — <code>docs/openapi.yaml</code></li>
-    <li><code>README.md</code> с инструкцией запуска</li>
-  </ul>
+```bash
+git clone <repository-url>
+cd bank_rest
+```
 
-<h3>✅ Развёртывание и тестирование</h3>
-  <ul>
-    <li>Docker Compose для dev-среды</li>
-    <li>Liquibase миграции</li>
-    <li>Юнит-тесты ключевой бизнес-логики</li>
-  </ul>
+### 2. Start the application with Docker Compose
 
-<h2>📊 Оценка</h2>
-  <ul>
-    <li>Соответствие требованиям</li>
-    <li>Чистота архитектуры и кода</li>
-    <li>Безопасность</li>
-    <li>Обработка ошибок</li>
-    <li>Покрытие тестами</li>
-    <li>ООП и уровни абстракции</li>
-  </ul>
+```bash
+docker-compose up -d
+```
 
-<h2>💡 Технологии</h2>
-  <p>
-    Java 17+, Spring Boot, Spring Security, Spring Data JPA, PostgreSQL/MySQL, Liquibase, Docker, JWT, Swagger (OpenAPI)
-  </p>
+This will start:
+- PostgreSQL database on port 5432
+- Spring Boot application on port 8080
 
-<h2> 📤 Формат сдачи</h2>
-<p>
-Весь код и изменения принимаются только через git-репозиторий с открытым доступом к проекту. Отправка файлов в любом виде не принимается.
-  </p>
+### 3. Access the application
+
+- API Base URL: `http://localhost:8080`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- API Docs: `http://localhost:8080/api-docs`
+
+## Default Credentials
+
+### Admin User
+- Username: `admin`
+- Password: `admin`
+
+You can create additional users through the registration endpoint.
+
+## API Endpoints
+
+### Authentication
+
+#### Register
+```bash
+POST /api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123",
+  "email": "test@example.com"
+}
+```
+
+#### Login
+```bash
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+```
+
+Response includes JWT token:
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "username": "testuser",
+  "roles": ["ROLE_USER"]
+}
+```
+
+### Cards
+
+#### Create Card (Admin only)
+```bash
+POST /api/cards
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "cardNumber": "4532015112830366",
+  "holderName": "John Doe",
+  "expirationDate": "2026-12-31",
+  "userId": 1
+}
+```
+
+#### Get My Cards
+```bash
+GET /api/cards/my?page=0&size=20
+Authorization: Bearer <token>
+```
+
+#### Get Card Balance
+```bash
+GET /api/cards/{id}/balance
+Authorization: Bearer <token>
+```
+
+#### Block Card
+```bash
+PUT /api/cards/{id}/block
+Authorization: Bearer <token>
+```
+
+#### Activate Card (Admin only)
+```bash
+PUT /api/cards/{id}/activate
+Authorization: Bearer <token>
+```
+
+### Transactions
+
+#### Transfer Money
+```bash
+POST /api/transactions/transfer
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "fromCardId": 1,
+  "toCardId": 2,
+  "amount": 100.00,
+  "description": "Payment for services"
+}
+```
+
+#### Get Transaction History
+```bash
+GET /api/transactions/my?page=0&size=20
+Authorization: Bearer <token>
+```
+
+### Users (Admin only)
+
+#### Get All Users
+```bash
+GET /api/users?page=0&size=20
+Authorization: Bearer <admin_token>
+```
+
+#### Create User
+```bash
+POST /api/users
+Authorization: Bearer <admin_token>
+Content-Type: application/json
+
+{
+  "username": "newuser",
+  "password": "password123",
+  "email": "newuser@example.com",
+  "roleNames": ["ROLE_USER"]
+}
+```
+
+#### Update User Roles
+```bash
+PUT /api/users/{id}/roles
+Authorization: Bearer <admin_token>
+Content-Type: application/json
+
+["ROLE_ADMIN", "ROLE_USER"]
+```
+
+## Testing
+
+Run the test suite:
+
+```bash
+mvn test
+```
+
+## Database Schema
+
+### Users
+- id, username, password, email, enabled, created_at
+
+### Roles
+- id, name (ROLE_ADMIN, ROLE_USER)
+
+### User_Roles
+- user_id, role_id
+
+### Cards
+- id, encrypted_card_number, card_holder_name, expiration_date, status, balance, user_id, created_at, updated_at
+
+### Transactions
+- id, from_card_id, to_card_id, amount, status, description, transaction_date
+
+## Security
+
+### Password Encryption
+User passwords are hashed using BCrypt before storage.
+
+### Card Number Encryption
+Card numbers are encrypted using AES-256 encryption before storage. They are decrypted only when needed and displayed in masked format (**** **** **** 1234).
+
+### JWT Authentication
+All API endpoints (except `/api/auth/**`) require a valid JWT token in the Authorization header:
+```
+Authorization: Bearer <your-jwt-token>
+```
+
+### Role-Based Access Control
+- **USER**: Can manage their own cards, view balances, and perform transfers
+- **ADMIN**: Full access to all operations including user management and card creation
+
+## Card Number Validation
+
+The system validates card numbers using the Luhn algorithm. Valid test card numbers:
+- Visa: 4532015112830366
+- Mastercard: 5425233430109903
+- Amex: 374245455400126
+
+## Error Handling
+
+The API returns standardized error responses:
+
+```json
+{
+  "timestamp": "2024-01-20T10:30:00",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Invalid card number"
+}
+```
+
+Common HTTP status codes:
+- 200: Success
+- 201: Created
+- 400: Bad Request (validation errors)
+- 401: Unauthorized (invalid credentials)
+- 403: Forbidden (insufficient permissions)
+- 404: Not Found
+- 500: Internal Server Error
+
+## Configuration
+
+Key configuration properties in `application.yml`:
+
+```yaml
+jwt:
+  secret: <your-secret-key>
+  expiration: 86400000  # 24 hours
+
+card:
+  encryption:
+    key: <base64-encoded-key>
+```
+
+## Development
+
+### Run locally without Docker
+
+1. Start PostgreSQL:
+```bash
+docker run -d -p 5432:5432 -e POSTGRES_DB=bankcards -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres postgres:15-alpine
+```
+
+2. Run the application:
+```bash
+mvn spring-boot:run
+```
+
+### Build JAR
+
+```bash
+mvn clean package
+java -jar target/bank-cards-1.0.0.jar
+```
+
+## Troubleshooting
+
+### Database connection issues
+Ensure PostgreSQL is running and accessible on port 5432.
+
+### JWT token expired
+Request a new token via `/api/auth/login`.
+
+### Card encryption errors
+Verify that the encryption key in `application.yml` is a valid Base64-encoded 256-bit key.
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For issues and questions, please open an issue on GitHub.
